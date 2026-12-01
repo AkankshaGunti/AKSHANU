@@ -1,0 +1,183 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s ease;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  background: var(--bg);
+}
+
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+main { position: relative; z-index: 3; }
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shape-icon { fill: currentColor; }
+
+/* Chapters */
+.chapter {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 110px 72px;
+}
+
+.frame {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  align-items: center;
+}
+
+.copy {
+  max-width: 35rem;
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.align-right .copy { justify-self: end; }
+
+.pinned { position: relative; padding: 0; }
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 96px 48px;
+}
+
+/* Type */
+.eyebrow {
+  margin: 0;
+  font: 600 12px/1.3 var(--font-body);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.display {
+  margin: 0;
+  font: 400 clamp(50px, 7.6vw, 118px) / 0.94 var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.h2 {
+  margin: 0;
+  font: 400 clamp(38px, 5.2vw, 78px) / 1 var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+em { font-style: italic; color: var(--accent); }
+
+.lede {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.small {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font: 600 15px/1 var(--font-body);
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.45s var(--ease-out);
+}
+
+.btn.solid { background: var(--fg); color: var(--bg); }
+.btn.solid:hover { background: var(--accent); color: var(--on-accent); }
+
+.btn.ghost {
+  border-color: color-mix(in srgb, var(--fg) 28%, transparent);
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.btn.ghost:hover { border-color: var(--fg); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 820px) {
+  .chapter { padding-block: 58svh 56px; align-items: end; }
+  .chapter .frame { align-items: end; }
+  .align-right .copy { justify-self: start; }
+  .copy { position: relative; gap: 16px; }
+  .copy::before {
+    content: '';
+    position: absolute;
+    inset: -56px -16px -24px;
+    z-index: -1;
+    background: linear-gradient(to top, var(--bg) 62%, color-mix(in srgb, var(--bg) 0%, transparent));
+    pointer-events: none;
+  }
+  .pin { padding-block: 52svh 28px; align-items: end; }
+  .pin .frame { align-items: end; }
+  .display { font-size: clamp(44px, 13vw, 64px); }
+  .h2 { font-size: clamp(32px, 9.5vw, 46px); }
+  .lede { font-size: 15.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

@@ -1,0 +1,52 @@
+/* Cocoa Atelier: espresso, porcelain and champagne gold. Light values first; dark values follow the OS unless the visitor picks a theme. */
+:root {
+  --bg: #f7f1e8;
+  --surface: #ffffff;
+  --fg: #2b1a12;
+  --muted: #75604f;
+  --line: #e6d9c8;
+  --accent: #8a6535;
+  --on-accent: #ffffff;
+  --accent-2: #6e1f27;
+  --glow: #fff7ec;
+  --gold: #b08440;
+  --box: #2b1a12;
+
+  --font-display: 'Bodoni Moda', Didot, Georgia, serif;
+  --font-body: 'Jost', Futura, system-ui, sans-serif;
+
+  --max-width: 1320px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #120b08;
+    --surface: #1e140f;
+    --fg: #f2e7d8;
+    --muted: #b39c88;
+    --line: #382820;
+    --accent: #d6b072;
+    --on-accent: #1a100b;
+    --accent-2: #c9737b;
+    --glow: #2c1a10;
+    --gold: #e2bc72;
+    --box: #2a1a12;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #120b08;
+  --surface: #1e140f;
+  --fg: #f2e7d8;
+  --muted: #b39c88;
+  --line: #382820;
+  --accent: #d6b072;
+  --on-accent: #1a100b;
+  --accent-2: #c9737b;
+  --glow: #2c1a10;
+  --gold: #e2bc72;
+  --box: #2a1a12;
+  color-scheme: dark;
+}

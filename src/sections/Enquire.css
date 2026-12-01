@@ -1,0 +1,8 @@
+.enquire { align-items: end; text-align: center; }
+.enquire .copy { justify-self: center; justify-items: center; }
+.enquire .lede { margin-inline: auto; }
+.enquire .actions { justify-content: center; }
+
+@media (max-width: 820px) {
+  .enquire .copy::before { inset: -80px -16px -24px; }
+}

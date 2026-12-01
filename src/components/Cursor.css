@@ -1,0 +1,32 @@
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out),
+    background-color 0.3s,
+    opacity 0.3s;
+}
+
+.cursor-ring.on { opacity: 1; }
+
+.cursor-ring.big {
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+@media (pointer: coarse) {
+  .cursor-ring { display: none; }
+}

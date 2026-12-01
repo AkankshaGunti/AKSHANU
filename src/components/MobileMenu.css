@@ -1,0 +1,37 @@
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: var(--bg);
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-block: 90px 40px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.mobile-menu.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu-link {
+  background: none;
+  border: 0;
+  text-align: left;
+  font: 400 clamp(36px, 9vw, 56px) / 1.15 var(--font-display);
+  color: var(--fg);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.mobile-menu-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}

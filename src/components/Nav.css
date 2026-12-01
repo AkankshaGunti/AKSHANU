@@ -1,0 +1,107 @@
+.nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+.nav.solid {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: color-mix(in srgb, var(--line) 80%, transparent);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 68px;
+}
+
+.nav-logo {
+  font: 400 21px/1 var(--font-display);
+  letter-spacing: 0.24em;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  margin: 0 auto;
+}
+
+.nav-links button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: 500 14px/1 var(--font-body);
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: color 0.2s;
+}
+
+.nav-links button:hover,
+.nav-links button[aria-current='true'] { color: var(--fg); }
+
+.nav-links button[aria-current='true']::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--accent);
+  margin-top: 6px;
+}
+
+.nav-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.nav .btn {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  background: transparent;
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.icon-btn:hover { border-color: var(--fg); }
+
+.icon-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-menu { display: none; }
+
+@media (max-width: 1020px) {
+  .nav-links,
+  .nav-enquire { display: none; }
+  .nav-menu { display: grid; }
+}

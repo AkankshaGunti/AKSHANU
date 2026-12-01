@@ -1,0 +1,31 @@
+.footer {
+  position: relative;
+  z-index: 3;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-inner b {
+  font: 400 18px/1 var(--font-display);
+  letter-spacing: 0.22em;
+  color: var(--fg);
+}
+
+.footer a { color: var(--fg); }
